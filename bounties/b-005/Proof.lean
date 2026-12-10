@@ -1,6 +1,6 @@
 import Postbasis.Policy
 
-namespace Postbasis.Policy
+open Postbasis.Policy
 
 /-- One policy step changes the spendable balance by exactly the amount it
 accepts as a withdrawal (op 1), counted as the accepted-withdrawal total. -/
@@ -61,7 +61,7 @@ theorem pending_step_op (t : State) (a : Action) (f : Facts)
   repeat' split at hca
   all_goals simp_all
 
-theorem withdrawals_paused_and_balance_accounted (s : State)
+theorem Postbasis.Policy.withdrawals_paused_and_balance_accounted (s : State)
     (tr : List (Action × Facts)) :
     let r := tr.foldl (fun (acc : State × Nat) af =>
       let res := step acc.1 af.1 af.2
@@ -76,5 +76,3 @@ theorem withdrawals_paused_and_balance_accounted (s : State)
     exact h
   · intro t a f ht hc
     exact pending_step_op t a f ht hc
-
-end Postbasis.Policy
